@@ -1,0 +1,378 @@
+[
+  {
+    "id": 1,
+    "enabled": true,
+    "topic": "Greeting",
+    "question": "Good morning. I'm meeting John Davies this afternoon. Can you help me prepare?",
+    "answer": "Good morning. I found John Davies' annual tax planning review scheduled for this afternoon. Based on his prior reviews, key discussion areas include business deductions, retirement contributions, capital gains planning, and year-end tax strategies. I can also provide IRS-grounded guidance during your preparation.",
+    "keywords": [
+      "good morning",
+      "john",
+      "davies",
+      "prepare",
+      "meeting"
+    ],
+    "card": {
+      "icon": "calendar",
+      "title": "Meeting Found",
+      "badge": "Today",
+      "keyValues": [
+        {
+          "label": "Client",
+          "value": "John Davies"
+        },
+        {
+          "label": "Meeting",
+          "value": "Annual Tax Planning Review"
+        },
+        {
+          "label": "Prepared by",
+          "value": "TaxAdvisor AI Copilot"
+        }
+      ]
+    },
+    "question_patterns": [
+      "meeting",
+      "john",
+      "prepare"
+    ],
+    "queries": [
+      "Good morning. I'm meeting John Davies this afternoon. Can you help me prepare?",
+      "I have a meeting with john davies"
+    ]
+  },
+  {
+    "id": 2,
+    "enabled": true,
+    "topic": "IRS guidance",
+    "question": "Can I deduct consultant fees from my annual taxes?",
+    "answer": "Generally, yes, if the consultant fees are ordinary and necessary expenses incurred in carrying on a trade or business. However, fees related to acquiring capital assets or establishing a new business may require capitalization rather than an immediate deduction.",
+    "keywords": [
+      "consultant",
+      "fees",
+      "deduct",
+      "irs",
+      "business expense"
+    ],
+    "searching": true,
+    "card": {
+      "icon": "book",
+      "title": "IRS Guidance Retrieved",
+      "badge": "Grounded",
+      "chips": [
+        "IRC §162",
+        "IRS Publication 535",
+        "Business Expenses"
+      ],
+      "citations": [
+        "IRC §162; IRS Publication 535, Business Expenses.",
+        "IRC §162",
+        "IRS Publication 535"
+      ]
+    },
+    "question_patterns": [
+      "consultant fees",
+      "ordinary and necessary",
+      "business expense"
+    ],
+    "queries": [
+      "Can I deduct consultant fees from my annual taxes?",
+      "Are consultant fees deductible?"
+    ]
+  },
+  {
+    "id": 3,
+    "enabled": true,
+    "topic": "Follow-up",
+    "question": "Does that change if the consultant was engaged before the business became operational?",
+    "answer": "Potentially. Consultant fees incurred during the startup phase may qualify as startup expenditures rather than current business expenses. Depending on the facts, they may be amortized instead of deducted immediately.",
+    "keywords": [
+      "startup",
+      "formation",
+      "business",
+      "consultant"
+    ],
+    "question_patterns": [
+      "startup",
+      "formation",
+      "business became operational"
+    ],
+    "queries": [
+      "Does that change if the consultant was engaged before the business became operational?",
+      "What if the consultant was hired during startup?"
+    ],
+    "card": {
+      "citations": [
+        "IRC §195; IRS Publication 535, Business Expenses.",
+        "IRC §195",
+        "IRS Publication 535"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "enabled": true,
+    "topic": "Follow-up",
+    "question": "What documentation should I expect the client to maintain for these deductions?",
+    "answer": "Maintain engagement agreements, invoices, payment records, and documentation demonstrating the business purpose of the services provided. Adequate records are essential to substantiate deductions if examined.",
+    "keywords": [
+      "documentation",
+      "records",
+      "substantiation",
+      "receipts"
+    ],
+    "question_patterns": [
+      "documentation",
+      "records",
+      "maintain",
+      "receipts",
+      "substantiation"
+    ],
+    "queries": [
+      "What documentation should I expect the client to maintain for these deductions?",
+      "What records do I need to keep?"
+    ],
+    "card": {
+      "citations": [
+        "IRS Publication 583, Starting a Business and Keeping Records.",
+        "IRS Publication 583"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "enabled": true,
+    "topic": "Follow-up",
+    "question": "If the consultant advised on acquiring a business, would those fees still be deductible?",
+    "answer": "Not necessarily. Fees directly associated with acquiring a business or another capital asset are generally capitalized as part of the acquisition cost rather than deducted as current business expenses.",
+    "keywords": [
+      "capitalization",
+      "acquisition",
+      "business purchase"
+    ],
+    "question_patterns": [
+      "acquiring a business",
+      "acquisition",
+      "business purchase",
+      "capital asset",
+      "acquire a business"
+    ],
+    "queries": [
+      "If the consultant advised on acquiring a business, would those fees still be deductible?",
+      "What about consultant fees for acquiring a business?"
+    ],
+    "card": {
+      "citations": [
+        "IRC §263; IRS Publication 535, Business Expenses.",
+        "IRC §263",
+        "IRS Publication 535"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "enabled": true,
+    "topic": "Follow-up",
+    "question": "That's helpful. Should we review anything else related to these deductions during the meeting?",
+    "answer": "Yes. Confirm the business purpose of each engagement, verify when the services were performed, assess whether any costs should be capitalized, and ensure the client's accounting treatment aligns with the applicable tax rules.",
+    "keywords": [
+      "review",
+      "meeting",
+      "business purpose"
+    ],
+    "question_patterns": [
+      "review",
+      "discuss",
+      "meeting"
+    ],
+    "queries": [
+      "That's helpful. Should we review anything else related to these deductions during the meeting?",
+      "What else should we discuss?"
+    ],
+    "card": {
+      "citations": [
+        "IRS Publication 535; IRC §§162 and 263.",
+        "IRC §§162",
+        "IRS Publication 535"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "enabled": true,
+    "topic": "Tax planning",
+    "question": "Let's switch topics. Are there planning opportunities if John wants to increase retirement contributions this year?",
+    "answer": "Potentially. Increasing contributions to eligible retirement plans may reduce current taxable income while improving retirement savings, subject to annual contribution limits and plan eligibility requirements.",
+    "keywords": [
+      "retirement",
+      "contributions",
+      "planning"
+    ],
+    "searching": true,
+    "card": {
+      "icon": "calculator",
+      "title": "Planning Opportunity",
+      "badge": "IRS Guidance",
+      "chips": [
+        "Publication 560",
+        "Publication 590-A",
+        "Retirement Planning"
+      ],
+      "citations": [
+        "IRS Publication 560; IRS Publication 590-A.",
+        "IRS Publication 560",
+        "IRS Publication 590-A"
+      ]
+    },
+    "question_patterns": [
+      "retirement",
+      "contributions",
+      "planning opportunity"
+    ],
+    "queries": [
+      "Let's switch topics. Are there planning opportunities if John wants to increase retirement contributions this year?",
+      "What about retirement contribution planning?"
+    ]
+  },
+  {
+    "id": 8,
+    "enabled": true,
+    "topic": "Follow-up",
+    "question": "Would you recommend reviewing both Traditional and Roth IRA eligibility?",
+    "answer": "Yes. Eligibility, contribution limits, and income thresholds should be reviewed before making a recommendation. The choice depends on the client's current tax position and long-term planning objectives.",
+    "keywords": [
+      "traditional ira",
+      "roth ira",
+      "eligibility"
+    ],
+    "question_patterns": [
+      "ira",
+      "eligibility",
+      "roth",
+      "traditional"
+    ],
+    "queries": [
+      "Would you recommend reviewing both Traditional and Roth IRA eligibility?",
+      "Tell me about IRA eligibility"
+    ],
+    "card": {
+      "citations": [
+        "IRS Publication 590-A, Contributions to Individual Retirement Arrangements (IRAs).",
+        "IRS Publication 590-A"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "enabled": true,
+    "topic": "Capital gains",
+    "question": "John is also considering selling appreciated investments. Anything we should discuss?",
+    "answer": "Review the expected holding period, available capital losses, and projected taxable income before executing the sale. These factors can significantly influence the resulting capital gains tax liability. 409, Capital Gains and Losses.",
+    "keywords": [
+      "capital gains",
+      "investments",
+      "portfolio"
+    ],
+    "question_patterns": [
+      "capital gains",
+      "investments",
+      "appreciated"
+    ],
+    "queries": [
+      "John is also considering selling appreciated investments. Anything we should discuss?",
+      "What about capital gains planning?"
+    ],
+    "card": {
+      "citations": [
+        "IRS Publication 550; IRS Topic No.",
+        "IRS Publication 550"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "enabled": true,
+    "topic": "Estimated tax",
+    "question": "He also mentioned uneven self-employment income this year. Should estimated tax payments be reviewed?",
+    "answer": "Yes. Significant changes in income may warrant revisiting estimated tax payments to reduce the risk of underpayment penalties. Reviewing year-to-date income and projected liability is generally advisable.",
+    "keywords": [
+      "estimated tax",
+      "self employment",
+      "underpayment"
+    ],
+    "question_patterns": [
+      "estimated tax",
+      "self-employment",
+      "income"
+    ],
+    "queries": [
+      "He also mentioned uneven self-employment income this year. Should estimated tax payments be reviewed?",
+      "Do I need to adjust estimated taxes?"
+    ],
+    "card": {
+      "citations": [
+        "IRS Publication 505, Tax Withholding and Estimated Tax.",
+        "IRS Publication 505"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "enabled": true,
+    "topic": "Meeting summary",
+    "question": "Can you summarize the key discussion points before I head into the meeting?",
+    "answer": "Certainly. Today's agenda includes consultant fee deductibility, startup versus capital expenditures, documentation requirements, retirement contribution opportunities, capital gains planning, and estimated tax obligations. Each topic has been reviewed against applicable IRS guidance to support your discussion.",
+    "keywords": [
+      "summary",
+      "agenda",
+      "meeting"
+    ],
+    "card": {
+      "icon": "checklist",
+      "title": "Meeting Summary",
+      "badge": "Ready",
+      "bullets": [
+        "Consultant fee deductibility",
+        "Startup vs. capital expenditures",
+        "Documentation requirements",
+        "Retirement contribution planning",
+        "Capital gains considerations",
+        "Estimated tax review"
+      ]
+    },
+    "question_patterns": [
+      "summary",
+      "agenda",
+      "discussion points"
+    ],
+    "queries": [
+      "Can you summarize the key discussion points before I head into the meeting?",
+      "Give me a meeting summary"
+    ]
+  },
+  {
+    "id": 12,
+    "enabled": true,
+    "topic": "Closing",
+    "question": "Thanks, that's everything I needed.",
+    "answer": "You're welcome. Good luck with your meeting with John Davies. If additional tax questions arise during or after the discussion, I'll be here to help with IRS-grounded guidance and supporting references.",
+    "keywords": [
+      "thanks",
+      "thank you",
+      "that's all",
+      "done",
+      "goodbye"
+    ],
+    "closing": true,
+    "question_patterns": [
+      "thanks",
+      "thank you",
+      "goodbye",
+      "done"
+    ],
+    "queries": [
+      "Thanks, that's everything I needed.",
+      "That's all, goodbye"
+    ]
+  }
+]

@@ -1,0 +1,136 @@
+{% extends "panel/base.html" %}
+{% block title %}Model Parameters{% endblock %}
+{% block page_title %}Model Parameters{% endblock %}
+{% block page_subtitle %}Configure the LLM, embedder, chunking and vector store used by the pipeline{% endblock %}
+{% block topbar_actions %}
+  <a href="{% url 'vector_db_settings' %}" class="btn">⬡ Vector DBs by Source</a>
+{% endblock %}
+
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  <div class="grid grid-3" style="align-items:start;">
+
+    <div class="card">
+      <div class="section-title">Language Model</div>
+      <div class="form-field">
+        <label>Provider</label>
+        <select name="llm_provider">
+          {% for provider in llm_options %}
+            <option value="{{ provider }}" {% if cfg.llm_provider == provider %}selected{% endif %}>{{ provider }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Model</label>
+        <select name="llm_model">
+          {% for provider, models in llm_options.items %}
+            {% for m in models %}
+              <option value="{{ m }}" {% if cfg.llm_model == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          {% endfor %}
+        </select>
+        <span class="form-hint">Options reflect the selected provider's catalog.</span>
+      </div>
+      <div class="form-field">
+        <label>Temperature</label>
+        <input type="number" step="0.1" min="0" max="2" name="llm_temperature" value="{{ cfg.llm_temperature }}">
+      </div>
+      <div class="form-field">
+        <label>Top-p</label>
+        <input type="number" step="0.05" min="0" max="1" name="llm_top_p" value="{{ cfg.llm_top_p }}">
+      </div>
+      <div class="form-field">
+        <label>Max output tokens</label>
+        <input type="number" step="1" min="1" name="llm_max_tokens" value="{{ cfg.llm_max_tokens }}">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Embedder &amp; Chunking</div>
+      <div class="form-field">
+        <label>Provider</label>
+        <select name="embedder_provider">
+          {% for provider in embedder_options %}
+            <option value="{{ provider }}" {% if cfg.embedder_provider == provider %}selected{% endif %}>{{ provider }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Embedding Model</label>
+        <select name="embedder_model">
+          {% for provider, models in embedder_options.items %}
+            {% for m in models %}
+              <option value="{{ m }}" {% if cfg.embedder_model == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Embedding Dimensions</label>
+        <input type="number" name="embedding_dims" value="{{ cfg.embedding_dims }}">
+      </div>
+      <div class="form-field">
+        <label>Chunk Size (tokens)</label>
+        <input type="number" name="chunk_size" value="{{ cfg.chunk_size }}">
+      </div>
+      <div class="form-field">
+        <label>Chunk Overlap (tokens)</label>
+        <input type="number" name="chunk_overlap" value="{{ cfg.chunk_overlap }}">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Vector Store &amp; Retrieval</div>
+      <div class="form-field">
+        <label>Vector DB Provider</label>
+        <select name="vector_db_provider">
+          {% for opt in vector_db_options %}
+            <option value="{{ opt }}" {% if cfg.vector_db_provider == opt %}selected{% endif %}>{{ opt }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Index / Collection Name</label>
+        <input type="text" name="vector_db_index" value="{{ cfg.vector_db_index }}">
+      </div>
+      <div class="form-field">
+        <label>Similarity Metric</label>
+        <select name="similarity_metric">
+          <option value="cosine" {% if cfg.similarity_metric == "cosine" %}selected{% endif %}>Cosine</option>
+          <option value="dot_product" {% if cfg.similarity_metric == "dot_product" %}selected{% endif %}>Dot product</option>
+          <option value="euclidean" {% if cfg.similarity_metric == "euclidean" %}selected{% endif %}>Euclidean (L2)</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>Top-K Retrieved Chunks</label>
+        <input type="number" name="top_k" value="{{ cfg.top_k }}">
+      </div>
+      <div class="form-field">
+        <label>Retrieval Mode</label>
+        <select name="retrieval_mode">
+          <option value="dense" {% if cfg.retrieval_mode == "dense" %}selected{% endif %}>Dense only</option>
+          <option value="hybrid" {% if cfg.retrieval_mode == "hybrid" %}selected{% endif %}>Hybrid (dense + BM25)</option>
+          <option value="sparse" {% if cfg.retrieval_mode == "sparse" %}selected{% endif %}>Sparse only</option>
+        </select>
+      </div>
+      <div class="toggle-row">
+        <label class="toggle">
+          <input type="checkbox" name="reranker_enabled" {% if cfg.reranker_enabled %}checked{% endif %}>
+          <span class="toggle-slider"></span>
+        </label>
+        <label style="font-weight:500;color:var(--text-hi);">Enable reranker</label>
+      </div>
+      <div class="form-field">
+        <label>Reranker Model</label>
+        <input type="text" name="reranker_model" value="{{ cfg.reranker_model }}">
+      </div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;">
+    <span class="text-low" style="font-size:12px;">Last updated {{ cfg.updated_at|date:"M d, Y H:i" }} by {{ cfg.updated_by }}</span>
+    <button type="submit" class="btn btn-primary">Save Configuration</button>
+  </div>
+</form>
+{% endblock %}

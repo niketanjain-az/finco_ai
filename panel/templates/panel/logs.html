@@ -1,0 +1,59 @@
+{% extends "panel/base.html" %}
+{% block title %}Audit & Logs{% endblock %}
+{% block page_title %}Audit &amp; Logs{% endblock %}
+{% block page_subtitle %}Every configuration change, indexing action and system event, for auditing and troubleshooting{% endblock %}
+
+{% block content %}
+
+<form class="filter-bar" method="get">
+  <div class="filter-field">
+    <label>Category</label>
+    <select name="category" onchange="this.form.submit()">
+      <option value="">All categories</option>
+      {% for key, label in category_choices %}
+        <option value="{{ key }}" {% if selected_category == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="filter-field">
+    <label>Level</label>
+    <select name="level" onchange="this.form.submit()">
+      <option value="">All levels</option>
+      {% for key, label in level_choices %}
+        <option value="{{ key }}" {% if selected_level == key %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="filter-field" style="flex:1;min-width:220px;">
+    <label>Search</label>
+    <input type="text" name="q" value="{{ q }}" placeholder="Action, detail or actor…">
+  </div>
+  <button class="btn btn-sm" type="submit">Apply</button>
+  {% if selected_category or selected_level or q %}<a class="btn btn-sm btn-ghost" href="{% url 'logs' %}">Reset</a>{% endif %}
+</form>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Timestamp</th><th>Level</th><th>Category</th><th>Actor</th><th>Action</th><th>Detail</th><th>IP</th></tr>
+    </thead>
+    <tbody>
+    {% for l in logs %}
+      <tr>
+        <td class="mono text-low">{{ l.timestamp|date:"Y-m-d H:i:s" }}</td>
+        <td><span class="badge badge-{{ l.level }}">{{ l.level }}</span></td>
+        <td class="text-mid">{{ l.get_category_display }}</td>
+        <td>{{ l.actor }}</td>
+        <td>{{ l.action }}{% if l.related_job %} <a class="mono" style="color:var(--amber);" href="{% url 'job_detail' l.related_job.job_id %}">{{ l.related_job.job_id }}</a>{% endif %}</td>
+        <td class="text-low">{{ l.detail }}</td>
+        <td class="mono text-low">{{ l.ip_address|default:"—" }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="7" class="empty-state">No log entries match these filters.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="text-low" style="margin-top:10px;font-size:12px;">Showing {{ logs|length }} of the most recent events.</p>
+
+{% endblock %}

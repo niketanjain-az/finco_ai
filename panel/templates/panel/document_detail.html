@@ -1,0 +1,64 @@
+{% extends "panel/base.html" %}
+{% block title %}{{ doc.name }}{% endblock %}
+{% block page_title %}{{ doc.name }}{% endblock %}
+{% block page_subtitle %}Document detail &amp; indexing history{% endblock %}
+{% block topbar_actions %}
+  <form action="{% url 'document_reindex' doc.id %}" method="post">
+    {% csrf_token %}
+    <button class="btn btn-primary" type="submit">⟳ Trigger Reindex</button>
+  </form>
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'documents' %}">← Back to Documents</a></div>
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-head"><h3>Document Metadata</h3><span class="badge badge-{{ doc.status }}">{{ doc.get_status_display }}</span></div>
+    <dl class="kv-list">
+      <dt>Directory</dt><dd>{{ doc.directory.name }} <span class="pill-source">{{ doc.directory.source_type }}</span></dd>
+      <dt>Source Path</dt><dd class="mono">{{ doc.directory.path }}/{{ doc.name }}</dd>
+      <dt>File Type</dt><dd>{{ doc.file_type|upper }}</dd>
+      <dt>Size</dt><dd>{{ doc.size_kb }} KB</dd>
+      <dt>Checksum</dt><dd class="mono">{{ doc.checksum }}</dd>
+      <dt>Chunks</dt><dd>{{ doc.chunk_count }}</dd>
+      <dt>Vectors</dt><dd>{{ doc.vector_count }}</dd>
+      <dt>Last Indexed</dt><dd class="mono">{% if doc.last_indexed_at %}{{ doc.last_indexed_at|date:"M d, Y H:i:s" }}{% else %}Never{% endif %}</dd>
+      {% if doc.error_message %}<dt>Last Error</dt><dd style="color:var(--bad);">{{ doc.error_message }}</dd>{% endif %}
+    </dl>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>Indexing Configuration Snapshot</h3></div>
+    <p class="text-mid" style="font-size:13px;">Parameters applied the last time this document was processed.</p>
+    <dl class="kv-list">
+      <dt>Embedder</dt><dd class="mono">text-embedding-3-large</dd>
+      <dt>Chunk Size</dt><dd>512 tokens / 64 overlap</dd>
+      <dt>Vector DB</dt><dd class="mono">pgvector · rag-prod-index</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px;">
+  <div class="card-head"><h3>Indexing Job History</h3></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Job ID</th><th>Trigger</th><th>Status</th><th>Stage</th><th>Started</th><th>Duration</th></tr></thead>
+      <tbody>
+      {% for job in jobs %}
+        <tr class="row-link" onclick="window.location='{% url 'job_detail' job.job_id %}'">
+          <td class="mono">{{ job.job_id }}</td>
+          <td class="text-mid">{{ job.get_trigger_display }}</td>
+          <td><span class="badge badge-{{ job.status }}">{{ job.get_status_display }}</span></td>
+          <td class="text-mid">{{ job.get_current_stage_display }}</td>
+          <td class="mono text-low">{{ job.started_at|date:"M d, H:i" }}</td>
+          <td class="mono text-low">{{ job.duration_sec }}s</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="empty-state">No indexing jobs recorded for this document yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

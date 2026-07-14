@@ -1,0 +1,63 @@
+{% extends "panel/base.html" %}
+{% block title %}{{ job.job_id }}{% endblock %}
+{% block page_title %}{{ job.job_id }}{% endblock %}
+{% block page_subtitle %}Indexing job detail &amp; stage-by-stage trace{% endblock %}
+{% block topbar_actions %}
+  <span class="badge badge-{{ job.status }}" style="font-size:12.5px;padding:7px 14px;">{{ job.get_status_display }}</span>
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb"><a href="{% url 'pipeline' %}">← Back to Pipeline</a></div>
+
+<div class="card" style="margin-bottom:16px;">
+  <div class="card-head"><h3>Pipeline Progress</h3><span class="text-low mono" style="font-size:12px;">{{ job.progress_pct }}% complete</span></div>
+  <div class="rail">
+    {% for s in stages %}
+      <div class="rail-stage" data-state="{{ s.state }}">
+        <div class="rail-line"></div>
+        <div class="rail-node">
+          {% if s.state == 'done' %}✓{% elif s.state == 'failed' %}✕{% elif s.state == 'active' %}◐{% else %}○{% endif %}
+        </div>
+        <div class="rail-label">{{ s.label }}</div>
+      </div>
+    {% endfor %}
+  </div>
+  {% if job.error_message %}
+  <div class="flash flash-error" style="margin-top:16px;">{{ job.error_message }}</div>
+  {% endif %}
+</div>
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-head"><h3>Job Details</h3></div>
+    <dl class="kv-list">
+      <dt>Job ID</dt><dd class="mono">{{ job.job_id }}</dd>
+      <dt>Directory</dt><dd>{{ job.directory.name }}</dd>
+      {% if job.document %}<dt>Document</dt><dd><a href="{% url 'document_detail' job.document.id %}" style="color:var(--amber);">{{ job.document.name }}</a></dd>{% endif %}
+      <dt>Trigger</dt><dd>{{ job.get_trigger_display }}</dd>
+      <dt>Embedder</dt><dd class="mono">{{ job.embedder|default:"—" }}</dd>
+      <dt>Vector DB</dt><dd class="mono">{{ job.vector_db|default:"—" }}</dd>
+      <dt>Docs Processed</dt><dd>{{ job.docs_processed }} / {{ job.docs_total }}</dd>
+      <dt>Chunks Created</dt><dd>{{ job.chunks_created }}</dd>
+      <dt>Started</dt><dd class="mono">{{ job.started_at|date:"M d, Y H:i:s" }}</dd>
+      <dt>Finished</dt><dd class="mono">{% if job.finished_at %}{{ job.finished_at|date:"M d, Y H:i:s" }}{% else %}—{% endif %}</dd>
+      <dt>Duration</dt><dd>{{ job.duration_sec }}s</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>Stage Log</h3></div>
+    <div style="max-height:360px;overflow-y:auto;">
+      {% for l in logs %}
+      <div class="log-line">
+        <span class="log-time">{{ l.timestamp|date:"H:i:s" }}</span>
+        <span class="badge badge-{{ l.level }}" style="flex-shrink:0;">{{ l.level }}</span>
+        <span class="text-mid">[{{ l.stage }}] {{ l.message }}</span>
+      </div>
+      {% empty %}
+      <p class="text-low">No stage-level log entries captured for this job.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

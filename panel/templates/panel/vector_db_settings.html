@@ -1,0 +1,60 @@
+{% extends "panel/base.html" %}
+{% block title %}Vector DBs by Source{% endblock %}
+{% block page_title %}Vector DBs by Source{% endblock %}
+{% block page_subtitle %}Route each directory / connector to a specific vector store{% endblock %}
+{% block topbar_actions %}
+  <a href="{% url 'settings' %}" class="btn">⚙ Model Parameters</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-3" style="margin-bottom:18px;">
+  {% for c in connections %}
+  <div class="card">
+    <div class="card-head">
+      <h3>{{ c.name }}</h3>
+      <span class="badge badge-{{ c.status }}">{{ c.get_status_display }}</span>
+    </div>
+    <dl class="kv-list">
+      <dt>Provider</dt><dd>{{ c.provider }}</dd>
+      <dt>Endpoint</dt><dd class="mono" style="word-break:break-all;">{{ c.endpoint }}</dd>
+      {% if c.namespace %}<dt>Namespace</dt><dd class="mono">{{ c.namespace }}</dd>{% endif %}
+      <dt>Default</dt><dd>{% if c.is_default %}<span class="badge badge-indexed">Yes</span>{% else %}<span class="badge badge-pending">No</span>{% endif %}</dd>
+    </dl>
+    <div class="divider"></div>
+    <div class="text-low" style="font-size:11.5px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;">Routed Directories</div>
+    <div class="tag-list">
+      {% for d in c.directories.all %}
+        <span class="pill-source">{{ d.name }}</span>
+      {% empty %}
+        <span class="text-low" style="font-size:12px;">None assigned — falls back to default store.</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% empty %}
+  <div class="empty-state">No vector DB connections configured yet.</div>
+  {% endfor %}
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Directory → Vector Store Routing</h3></div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Directory</th><th>Source Type</th><th>Effective Vector DB</th><th>Override</th></tr></thead>
+      <tbody>
+      {% for d in directories %}
+        <tr>
+          <td>{{ d.name }}</td>
+          <td class="text-mid">{{ d.source_type }}</td>
+          <td class="mono">
+            {% if d.vector_db_override %}{{ d.vector_db_override }}{% else %}<span class="text-low">inherits default</span>{% endif %}
+          </td>
+          <td>{% if d.vector_db_override %}<span class="badge badge-processing">Custom</span>{% else %}<span class="text-low">—</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

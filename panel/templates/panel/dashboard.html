@@ -1,0 +1,120 @@
+{% extends "panel/base.html" %}
+{% block title %}Overview{% endblock %}
+{% block page_title %}Overview{% endblock %}
+{% block page_subtitle %}Real-time status of your retrieval pipeline{% endblock %}
+{% block topbar_actions %}
+  <a href="{% url 'pipeline' %}" class="btn btn-primary">⇶ View Pipeline</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="grid grid-4" style="margin-bottom:18px;">
+  <div class="card stat-card">
+    <span class="stat-accent">▤</span>
+    <div class="stat-label">Managed Documents</div>
+    <div class="stat-value">{{ total_docs }}</div>
+    <div class="stat-sub">{{ directories|length }} source directories</div>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-accent">✓</span>
+    <div class="stat-label">Index Health</div>
+    <div class="stat-value" style="color:var(--good);">{{ health_pct }}%</div>
+    <div class="progress-track" style="margin-top:8px;"><div class="progress-fill good" style="width:{{ health_pct }}%;"></div></div>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-accent">⇶</span>
+    <div class="stat-label">Jobs Running Now</div>
+    <div class="stat-value" style="color:var(--amber);">{{ running_jobs }}</div>
+    <div class="stat-sub">{{ processing }} documents in flight</div>
+  </div>
+  <div class="card stat-card">
+    <span class="stat-accent">!</span>
+    <div class="stat-label">Failed Jobs</div>
+    <div class="stat-value" style="color:{% if failed_jobs_24h > 0 %}var(--bad){% else %}var(--text-hi){% endif %};">{{ failed_jobs_24h }}</div>
+    <div class="stat-sub">{{ failed }} documents need attention</div>
+  </div>
+</div>
+
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-head">
+      <h3>Recent Indexing Jobs</h3>
+      <a class="see-all" href="{% url 'pipeline' %}">View all →</a>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Job ID</th><th>Directory</th><th>Stage</th><th>Status</th><th>Started</th></tr></thead>
+        <tbody>
+        {% for job in recent_jobs %}
+          <tr class="row-link" onclick="window.location='{% url 'job_detail' job.job_id %}'">
+            <td class="mono">{{ job.job_id }}</td>
+            <td>{{ job.directory.name }}</td>
+            <td>
+              <span class="text-mid" style="font-size:12px;">{{ job.get_current_stage_display }}</span>
+            </td>
+            <td><span class="badge badge-{{ job.status }}">{{ job.get_status_display }}</span></td>
+            <td class="text-low mono">{{ job.started_at|date:"M d, H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5" class="empty-state">No jobs yet.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <h3>Active Pipeline Configuration</h3>
+      <a class="see-all" href="{% url 'settings' %}">Edit →</a>
+    </div>
+    {% if cfg %}
+    <dl class="kv-list">
+      <dt>LLM</dt><dd>{{ cfg.llm_provider }} · <span class="mono">{{ cfg.llm_model }}</span></dd>
+      <dt>Embedder</dt><dd>{{ cfg.embedder_provider }} · <span class="mono">{{ cfg.embedder_model }}</span></dd>
+      <dt>Vector DB</dt><dd>{{ cfg.vector_db_provider }} · <span class="mono">{{ cfg.vector_db_index }}</span></dd>
+      <dt>Retrieval</dt><dd>{{ cfg.get_retrieval_mode_display }}, top-k {{ cfg.top_k }}</dd>
+      <dt>Reranker</dt><dd>{% if cfg.reranker_enabled %}<span class="badge badge-indexed">Enabled</span> {{ cfg.reranker_model }}{% else %}<span class="badge badge-pending">Disabled</span>{% endif %}</dd>
+    </dl>
+    {% endif %}
+    <div class="divider"></div>
+    <div class="card-head" style="margin-bottom:8px;"><h3 style="font-size:13px;">Latest Audit Events</h3></div>
+    <div style="max-height:180px;overflow-y:auto;">
+      {% for l in recent_logs %}
+      <div class="log-line">
+        <span class="log-time">{{ l.timestamp|date:"H:i:s" }}</span>
+        <span class="badge badge-{{ l.level }}" style="flex-shrink:0;">{{ l.level }}</span>
+        <span class="text-mid">{{ l.action }}</span>
+      </div>
+      {% empty %}
+      <p class="text-low">No audit events recorded yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:16px;">
+  <div class="card-head">
+    <h3>Directories</h3>
+    <a class="see-all" href="{% url 'documents' %}">Browse documents →</a>
+  </div>
+  <div class="grid grid-3">
+    {% for d in directories %}
+    <a class="dir-card" href="{% url 'documents' %}?directory={{ d.id }}">
+      <div class="dir-card-top">
+        <span class="dir-name">{{ d.name }}</span>
+        <span class="pill-source">{{ d.source_type }}</span>
+      </div>
+      <span class="dir-path">{{ d.path }}</span>
+      <div class="progress-track"><div class="progress-fill good" style="width:{{ d.health_pct }}%;"></div></div>
+      <div class="dir-meta">
+        <span><b>{{ d.doc_count }}</b> docs</span>
+        <span style="color:var(--good);"><b>{{ d.indexed_count }}</b> indexed</span>
+        {% if d.failed_count %}<span style="color:var(--bad);"><b>{{ d.failed_count }}</b> failed</span>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

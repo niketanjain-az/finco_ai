@@ -1,0 +1,84 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Overview{% endblock %} · Cortex RAG Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'panel/style.css' %}">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">◈</span>
+      <div class="brand-text">
+        <span class="brand-name">Cortex</span>
+        <span class="brand-sub">RAG Control Plane</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group-label">Monitor</div>
+      <a href="{% url 'dashboard' %}" class="nav-item {% if active == 'dashboard' %}active{% endif %}">
+        <span class="nav-ico">▣</span> Overview
+      </a>
+      <a href="{% url 'documents' %}" class="nav-item {% if active == 'documents' %}active{% endif %}">
+        <span class="nav-ico">▤</span> Documents
+      </a>
+      <a href="{% url 'pipeline' %}" class="nav-item {% if active == 'pipeline' %}active{% endif %}">
+        <span class="nav-ico">⇶</span> Indexing Pipeline
+      </a>
+      <a href="{% url 'logs' %}" class="nav-item {% if active == 'logs' %}active{% endif %}">
+        <span class="nav-ico">☰</span> Audit &amp; Logs
+      </a>
+
+      <div class="nav-group-label">Configure</div>
+      <a href="{% url 'settings' %}" class="nav-item {% if active == 'settings' and request.resolver_match.url_name == 'settings' %}active{% endif %}">
+        <span class="nav-ico">⚙</span> Model Parameters
+      </a>
+      <a href="{% url 'vector_db_settings' %}" class="nav-item {% if request.resolver_match.url_name == 'vector_db_settings' %}active{% endif %}">
+        <span class="nav-ico">⬡</span> Vector DBs by Source
+      </a>
+      <a href="{% url 'admin:index' %}" class="nav-item">
+        <span class="nav-ico">▢</span> Django Admin
+      </a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="env-pill"><span class="dot dot-good"></span> demo environment</div>
+      {% if user.is_authenticated %}
+      <form action="{% url 'logout' %}" method="post" class="logout-form">
+        {% csrf_token %}
+        <span class="user-line">{{ user.username }}</span>
+        <button type="submit" class="link-btn">Sign out</button>
+      </form>
+      {% endif %}
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h1>{% block page_title %}Overview{% endblock %}</h1>
+        <p>{% block page_subtitle %}Real-time status of your retrieval pipeline{% endblock %}</p>
+      </div>
+      <div class="topbar-actions">{% block topbar_actions %}{% endblock %}</div>
+    </header>
+
+    {% if messages %}
+      <div class="flash-stack">
+        {% for message in messages %}
+          <div class="flash flash-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+</body>
+</html>
